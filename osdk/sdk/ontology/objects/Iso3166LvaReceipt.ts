@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166LvaSchemeEntry } from './Iso3166LvaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatorySpecBasis {
+export namespace Iso3166LvaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRelevantToForeignEntity'
-    | 'issuingAuthority'
-    | 'phaseId'
-    | 'regulationCode'
-    | 'specBasisId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly compliancePhases: $SingleLinkAccessor<CompliancePhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LvaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CreatedAt'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace RegulatorySpecBasis {
     /**
      *   property status: active
      *
-     *   display name: 'IsRelevantToForeignEntity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRelevantToForeignEntity: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulationCode'
+     *   display name: 'RootCid'
      */
-    readonly regulationCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecBasisId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly specBasisId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace RegulatorySpecBasis {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatorySpecBasis, RegulatorySpecBasis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LvaReceipt, Iso3166LvaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySpecBasis.Props = keyof RegulatorySpecBasis.Props,
-  > = $Osdk.Instance<RegulatorySpecBasis, OPTIONS, K>;
+    K extends keyof Iso3166LvaReceipt.Props = keyof Iso3166LvaReceipt.Props,
+  > = $Osdk.Instance<Iso3166LvaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySpecBasis.Props = keyof RegulatorySpecBasis.Props,
+    K extends keyof Iso3166LvaReceipt.Props = keyof Iso3166LvaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
+export interface Iso3166LvaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatorySpecBasis';
-  primaryKeyApiName: 'specBasisId';
+  apiName: 'Iso3166LvaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatorySpecBasis.ObjectSet;
-    props: RegulatorySpecBasis.Props;
-    linksType: RegulatorySpecBasis.Links;
-    strictProps: RegulatorySpecBasis.StrictProps;
-    requiredProps: 'specBasisId';
-    apiName: 'RegulatorySpecBasis';
-    description: 'An official regulatory specification or legal basis entry from the catalog (Uzņēmumu reģistrs, PIL, IUB, EIS, VID).';
-    displayName: 'Regulatory Spec Basis';
+    objectSet: Iso3166LvaReceipt.ObjectSet;
+    props: Iso3166LvaReceipt.Props;
+    linksType: Iso3166LvaReceipt.Links;
+    strictProps: Iso3166LvaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166LvaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-LVA.';
+    displayName: 'ISO3166-LVA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      compliancePhases: $ObjectMetadata.Link<CompliancePhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LvaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'specBasisId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRelevantToForeignEntity'
+       *   display name: 'OntologyVerificationState'
        */
-      isRelevantToForeignEntity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'ReceiptId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulationCode'
+       *   display name: 'RootCid'
        */
-      regulationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecBasisId'
+       *   display name: 'SchemeEntryId'
        */
-      specBasisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatorySpecBasis';
+    rid: 'ri.Iso3166LvaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'specBasisId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatorySpecBasis = {
+export const Iso3166LvaReceipt = {
   type: 'object',
-  apiName: 'RegulatorySpecBasis',
+  apiName: 'Iso3166LvaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'specBasisId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatorySpecBasis',
+    rid: 'ri.Iso3166LvaReceipt',
   },
-} satisfies RegulatorySpecBasis & { internalDoNotUseMetadata: { rid: string } } as RegulatorySpecBasis;
+} satisfies Iso3166LvaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166LvaReceipt;
